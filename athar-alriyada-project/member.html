@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة الأعضاء | نادي أثر الريادة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#4b1020;
+  --deep:#260811;
+  --gold:#b58a45;
+  --paper:#faf7f1;
+  --white:#fffdfa;
+  --ink:#24191a;
+  --muted:#786e69;
+  --line:#e8dfd2;
+  --green:#28633a;
+  --red:#9b3030;
+  --shadow:0 22px 60px rgba(48,13,23,.10);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 10% 5%,rgba(181,138,69,.12),transparent 30%),var(--paper);
+  color:var(--ink);
+  font-family:Cairo,Tahoma,Arial,sans-serif;
+  min-height:100vh;
+  line-height:1.8;
+}
+
+button,input{font:inherit}
+
+.top{
+  border-bottom:1px solid rgba(181,138,69,.25);
+  background:rgba(250,247,241,.9);
+  backdrop-filter:blur(14px);
+}
+
+.nav{
+  width:min(1100px,92%);
+  margin:auto;
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--wine);
+  font-weight:900;
+}
+
+.brand img{
+  width:52px;
+  height:52px;
+  object-fit:cover;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  padding:2px;
+  background:#fff;
+}
+
+.navlinks{
+  display:flex;
+  gap:22px;
+  align-items:center;
+  font-size:14px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+.navlinks a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.wrap{
+  width:min(1000px,92%);
+  margin:44px auto 70px;
+}
+
+.intro{
+  text-align:center;
+  margin:0 auto 28px;
+  max-width:650px;
+  animation:rise .7s both;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-weight:900;
+  font-size:13px;
+}
+
+.intro h1{
+  color:var(--wine);
+  font-size:clamp(28px,5vw,42px);
+  line-height:1.35;
+  margin:8px 0;
+}
+
+.intro p{color:var(--muted)}
+
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+  box-shadow:var(--shadow);
+  padding:clamp(22px,5vw,42px);
+  max-width:650px;
+  margin:auto;
+  animation:rise .7s .1s both;
+}
+
+.tabs{
+  display:flex;
+  background:#f4eee5;
+  padding:5px;
+  gap:5px;
+  margin-bottom:24px;
+}
+
+.tabs button{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:10px 14px;
+  flex:1;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.tabs button.active{
+  background:var(--wine);
+  color:#fff;
+}
+
+.field{margin:14px 0}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  color:var(--wine);
+  margin-bottom:6px;
+}
+
+.field input{
+  width:100%;
+  border:1px solid #ded4c7;
+  background:#fffdfa;
+  padding:12px 13px;
+  outline:none;
+}
+
+.field input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #b58a4520;
+}
+
+.btn{
+  border:1px solid transparent;
+  background:var(--wine);
+  color:white;
+  padding:12px 20px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn:hover{
+  background:var(--deep);
+  transform:translateY(-2px);
+}
+
+.btn:disabled{
+  opacity:.6;
+  cursor:wait;
+  transform:none;
+}
+
+.btn.secondary{
+  background:transparent;
+  border-color:var(--line);
+  color:var(--wine);
+}
+
+.full{
+  width:100%;
+  margin-top:12px;
+}
+
+.message{
+  display:none;
+  padding:12px 14px;
+  margin:16px 0;
+  font-size:13px;
+  border-right:3px solid var(--gold);
+  background:#f6f0e6;
+  color:var(--wine);
+}
+
+.message.show{display:block}
+
+.message.error{
+  border-color:var(--red);
+  background:#faeeee;
+  color:var(--red);
+}
+
+.hint{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:16px;
+}
+
+.dashboard{
+  max-width:850px;
+  display:none;
+}
+
+.dashhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:20px;
+  margin-bottom:22px;
+}
+
+.dashhead h2{
+  color:var(--wine);
+  margin:0;
+}
+
+.membertag{
+  display:inline-block;
+  padding:5px 12px;
+  background:#e7f4e9;
+  color:var(--green);
+  font-size:12px;
+  font-weight:900;
+  border-radius:30px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.info{
+  padding:15px;
+  background:#faf7f1;
+  border:1px solid var(--line);
+  min-width:0;
+}
+
+.info small{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.info strong{
+  display:block;
+  color:var(--wine);
+  font-size:15px;
+  overflow-wrap:anywhere;
+}
+
+.editbox{
+  margin-top:24px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+}
+
+.editbox h3{
+  color:var(--wine);
+  margin:0 0 12px;
+}
+
+.dashactions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:22px;
+  border-top:1px solid var(--line);
+}
+
+/* بطاقة العضوية ذات الوجهين */
+
+.card-section{
+  margin-top:30px;
+  padding-top:25px;
+  border-top:1px solid var(--line);
+}
+
+.card-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.card-heading h3{
+  margin:0;
+  color:var(--wine);
+}
+
+.card-switch{
+  display:flex;
+  gap:8px;
+  margin:12px 0;
+}
+
+.card-switch button{
+  border:1px solid var(--line);
+  background:#fffdfa;
+  color:var(--wine);
+  padding:8px 18px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.card-switch button.active{
+  background:var(--wine);
+  color:white;
+  border-color:var(--wine);
+}
+
+.card-face{
+  position:relative;
+  overflow:hidden;
+  display:none;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:center;
+  min-height:225px;
+  padding:25px;
+  border-radius:18px;
+  color:white;
+  background:
+    radial-gradient(circle at 90% 10%,#9b6d3d55,transparent 34%),
+    linear-gradient(125deg,#260811,#5b1226 65%,#7a2637);
+  border:1px solid #c69b58;
+  box-shadow:0 18px 45px #2608112b;
+}
+
+.card-face.active{display:grid}
+
+.card-face:before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #d9b66c66;
+  border-radius:12px;
+  pointer-events:none;
+}
+
+.card-main,.qr-area{
+  position:relative;
+  z-index:1;
+}
+
+.card-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:17px;
+}
+
+.card-brand img{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #d7b56e;
+  background:white;
+}
+
+.card-brand b{
+  display:block;
+  font-size:15px;
+  color:#f8e7c2;
+}
+
+.card-brand small{
+  display:block;
+  color:#e6d1ac;
+  font-size:10px;
+}
+
+.card-label{
+  font-size:10px;
+  color:#e6c98e;
+  font-weight:800;
+}
+
+.card-name{
+  font-size:clamp(19px,3vw,26px);
+  font-weight:900;
+  margin:2px 0 10px;
+  color:white;
+}
+
+.card-meta{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  color:#f3e7d5;
+  font-size:11px;
+}
+
+.card-meta span{
+  display:block;
+  color:#d7b56e;
+  font-size:9px;
+}
+
+.card-number{
+  margin-top:13px;
+  font-size:12px;
+  letter-spacing:1.2px;
+  color:#f4d99f;
+  font-weight:900;
+  direction:ltr;
+  text-align:right;
+}
+
+.card-photo{
+  width:86px;
+  height:105px;
+  object-fit:cover;
+  border:2px solid #d7b56e;
+  border-radius:8px;
+  background:#fff;
+}
+
+.qr-area{
+  width:112px;
+  height:112px;
+  padding:7px;
+  background:white;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+}
+
+.qr-area img,.qr-area canvas{
+  max-width:100%;
+  height:auto!important;
+}
+
+.card-note{
+  font-size:11px;
+  color:var(--muted);
+  margin:10px 0;
+}
+
+.photo-control{
+  margin:12px 0;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.photo-control input{
+  max-width:100%;
+  margin-right:8px;
+}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* الهاتف */
+
+@media(max-width:620px){
+  .nav{min-height:70px}
+  .brand{font-size:14px}
+  .brand img{width:43px;height:43px}
+  .navlinks{gap:12px;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .dashhead{align-items:flex-start}
+
+  .card-face{
+    grid-template-columns:1fr auto;
+    padding:18px 15px;
+    gap:8px;
+    min-height:190px;
+  }
+
+  .card-brand img{
+    width:40px;
+    height:40px;
+  }
+
+  .card-brand{gap:7px}
+  .card-brand b{font-size:12px}
+  .qr-area{width:82px;height:82px}
+  .card-meta{gap:10px;font-size:10px}
+  .card-photo{width:65px;height:85px}
+}
+
+/* الطباعة وحفظ PDF */
+
+@media print{
+  @page{
+    size:A4;
+    margin:10mm;
+  }
+
+  body *{
+    visibility:hidden!important;
+  }
+
+  #membershipCard,
+  #membershipCard *{
+    visibility:visible!important;
+  }
+
+  #membershipCard{
+    position:absolute;
+    top:0;
+    right:0;
+    width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+  }
+
+  .card-heading,
+  .card-switch,
+  .card-note,
+  .photo-control{
+    display:none!important;
+  }
+
+  .card-face{
+    display:grid!important;
+    width:86mm;
+    min-height:54mm;
+    margin:10mm auto;
+    box-shadow:none!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+    break-after:page;
+    page-break-after:always;
+  }
+
+  #cardBack{
+    break-after:auto;
+    page-break-after:auto;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.jpg" alt="شعار النادي">
+      <span>نادي أثر الريادة</span>
+    </a>
+
+    <nav class="navlinks">
+      <a href="index.html">الموقع الرئيسي</a>
+      <a href="admin.html">لوحة الإدارة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="intro">
+    <div class="eyebrow">مساحة الأعضاء</div>
+    <h1>مرحباً بك في مجتمع أثر الريادة</h1>
+    <p>بوابتك لمتابعة بيانات عضويتك والبقاء قريباً من أنشطة النادي ومبادراته.</p>
+  </div>
+
+  <!-- تسجيل الدخول وإنشاء الحساب -->
+
+  <section class="panel" id="authPanel">
+
+    <div class="tabs">
+      <button type="button" id="loginTab" class="active">تسجيل الدخول</button>
+      <button type="button" id="registerTab">إنشاء حساب عضو</button>
+    </div>
+
+    <div id="loginView">
+      <h2 style="color:var(--wine);margin:0 0 8px">تسجيل الدخول</h2>
+
+      <p class="hint" style="margin-top:0">
+        استخدم البريد الإلكتروني الذي قدمت به طلب الانضمام.
+      </p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <button class="btn full" type="submit">دخول إلى حسابي</button>
+      </form>
+    </div>
+
+    <div id="registerView" style="display:none">
+      <h2 style="color:var(--wine);margin:0 0 8px">إنشاء حساب عضو</h2>
+
+      <p class="hint" style="margin-top:0">
+        هذه الخدمة متاحة فقط لمن تم قبول طلب انضمامه. أدخل نفس البريد الإلكتروني الموجود في طلبك.
+      </p>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="registerName">الاسم الكامل</label>
+          <input id="registerName" name="full_name" autocomplete="name" required minlength="2">
+        </div>
+
+        <div class="field">
+          <label for="registerEmail">البريد الإلكتروني المستخدم في طلب الانضمام</label>
+          <input id="registerEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="registerPassword">كلمة المرور (8 أحرف على الأقل)</label>
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+
+        <button class="btn full" type="submit">إنشاء حسابي</button>
+      </form>
+    </div>
+
+    <div id="authMessage" class="message" role="status" aria-live="polite"></div>
+
+    <p class="hint">
+      إذا لم يتم قبول طلبك بعد، فلن تتمكن من إنشاء حساب عضو. عند تفعيل تأكيد البريد في Supabase، افتح رسالة التأكيد أولاً ثم سجّل الدخول.
+    </p>
+
+  </section>
+
+  <!-- لوحة العضو -->
+
+  <section class="panel dashboard" id="dashboard">
+
+    <div class="dashhead">
+      <div>
+        <div class="eyebrow">ملف العضو</div>
+        <h2 id="welcomeName">أهلاً بك</h2>
+        <span class="membertag">عضوية مقبولة</span>
+      </div>
+
+      <button class="btn secondary" id="logoutBtn" type="button">
+        تسجيل الخروج
+      </button>
+    </div>
+
+    <!-- بطاقة العضوية ذات الوجهين -->
+
+    <div class="card-section" id="membershipCard">
+
+      <div class="card-heading">
+        <h3>بطاقة العضوية الرقمية</h3>
+        <button class="btn" id="printCardBtn" type="button">
+          طباعة / حفظ PDF
+        </button>
+      </div>
+
+      <!-- أزرار التنقل -->
+
+      <div class="card-switch">
+        <button type="button" id="showFrontBtn" class="active">
+          الوجه الأمامي
+        </button>
+
+        <button type="button" id="showBackBtn">
+          الوجه الخلفي
+        </button>
+      </div>
+
+      <!-- الوجه الأمامي -->
+
+      <div class="card-face active" id="cardFront">
+
+        <div class="card-main">
+
+          <div class="card-brand">
+            <img src="assets/logo.jpg" alt="شعار النادي">
+
+            <div>
+              <b>نادي أثر الريادة</b>
+              <small>جامعة غليزان · كلية العلوم الاقتصادية</small>
+            </div>
+          </div>
+
+          <div class="card-label">DIGITAL MEMBERSHIP CARD</div>
+
+          <div class="card-name" id="cardMemberName">—</div>
+
+          <div class="card-meta">
+            <div>
+              <span>الصفة</span>
+              عضو معتمد
+            </div>
+
+            <div>
+              <span>تاريخ القبول</span>
+              <b id="cardAcceptedDate">—</b>
+            </div>
+          </div>
+
+          <div class="card-number" id="memberNumber">
+            ATH-00000000
+          </div>
+
+        </div>
+
+        <img
+          class="card-photo"
+          id="memberPhoto"
+          src="assets/logo.jpg"
+          alt="صورة العضو"
+        >
+
+      </div>
+
+      <!-- الوجه الخلفي -->
+
+      <div class="card-face" id="cardBack">
+
+        <div class="card-main">
+
+          <div class="card-brand">
+            <img src="assets/logo.jpg" alt="شعار النادي">
+
+            <div>
+              <b>نادي أثر الريادة</b>
+              <small>بطاقة عضوية رسمية</small>
+            </div>
+          </div>
+
+          <div class="card-label">MEMBERSHIP VERIFICATION</div>
+
+          <div class="card-name">عضوية معتمدة</div>
+
+          <div class="card-meta">
+            <div>
+              <span>اسم العضو</span>
+              <b id="backMemberName">—</b>
+            </div>
+          </div>
+
+          <div class="card-number" id="backMemberNumber">
+            ATH-00000000
+          </div>
+
+          <p style="color:#f3e7d5;font-size:10px">
+            هذه البطاقة تخص صاحبها فقط. يرجى مسح رمز QR للتحقق من صلاحية العضوية.
+          </p>
+
+        </div>
+
+        <div
+          class="qr-area"
+          id="memberQr"
+          aria-label="رمز التحقق"
+        ></div>
+
+      </div>
+
+      <!-- تغيير الصورة -->
+
+      <div class="photo-control">
+        <label for="memberPhotoInput">تغيير صورة البطاقة:</label>
+        <input type="file" id="memberPhotoInput" accept="image/*">
+      </div>
+
+      <p class="card-note">
+        امسح رمز QR الموجود في الوجه الخلفي لفتح صفحة التحقق الرسمية من العضوية.
+      </p>
+
+    </div>
+
+    <!-- معلومات العضو -->
+
+    <div class="grid">
+
+      <div class="info">
+        <small>الاسم الكامل</small>
+        <strong id="memberName">—</strong>
+      </div>
+
+      <div class="info">
+        <small>البريد الإلكتروني</small>
+        <strong id="memberEmail">—</strong>
+      </div>
+
+      <div class="info">
+        <small>رقم الهاتف</small>
+        <strong id="memberPhone">—</strong>
+      </div>
+
+      <div class="info">
+        <small>التخصص</small>
+        <strong id="memberMajor">—</strong>
+      </div>
+
+      <div class="info">
+        <small>المستوى الدراسي</small>
+        <strong id="memberLevel">—</strong>
+      </div>
+
+      <div class="info">
+        <small>مجال الاهتمام</small>
+        <strong id="memberInterest">—</strong>
+      </div>
+
+      <div class="info">
+        <small>تاريخ قبول الطلب</small>
+        <strong id="memberAcceptedAt">—</strong>
+      </div>
+
+    </div>
+
+    <!-- تعديل الاسم -->
+
+    <div class="editbox">
+
+      <h3>تعديل الاسم الظاهر في حسابك</h3>
+
+      <form id="profileForm">
+
+        <div class="field">
+          <label for="profileName">الاسم الكامل</label>
+          <input id="profileName" name="full_name" required minlength="2">
+        </div>
+
+        <div class="dashactions">
+          <button class="btn" type="submit">حفظ التعديلات</button>
+        </div>
+
+      </form>
+
+    </div>
+
+    <div
+      id="dashboardMessage"
+      class="message"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2026 نادي أثر الريادة — نبتكر .. نتميز .. ونصنع الفرق
+</footer>
+
+<!-- المكتبات والملفات -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="js/member.js"></script>
+
+</body>
+</html>
