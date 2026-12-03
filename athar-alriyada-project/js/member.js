@@ -352,9 +352,17 @@
 
     if (profileError) throw profileError;
 
-    if (profile.role !== 'member') {
-      await db.auth.signOut();
-      throw new Error('هذه البوابة مخصصة لحسابات الأعضاء.');
+    // السماح للمشرف الذي لديه طلب عضوية مقبول باستخدام بوابة العضو
+    // مع الإبقاء على دوره admin دون تغييره إلى member.
+    if (!['member', 'admin'].includes(profile.role)) {
+      throw new Error('هذا الحساب لا يملك صلاحية الوصول إلى بوابة العضوية.');
+    }
+
+    // سياسة تحديث الملف الشخصي الحالية تسمح للأعضاء فقط بتعديل الاسم.
+    // نخفي هذا الجزء للمشرف حتى لا يفشل التحديث أو يتطلب تغيير دوره.
+    const profileEditor = document.querySelector('.editbox');
+    if (profileEditor) {
+      profileEditor.style.display = profile.role === 'admin' ? 'none' : '';
     }
 
     const app = membership[0];
